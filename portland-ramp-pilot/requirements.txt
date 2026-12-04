@@ -1,0 +1,10 @@
+geopandas>=1.0
+shapely>=2.0
+pyproj
+requests
+numpy
+pandas
+pillow
+torch
+transformers>=4.45
+scikit-learn

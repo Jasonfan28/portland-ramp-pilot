@@ -1,0 +1,14 @@
+[project]
+name = "portland-ramp-pilot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "geopandas>=1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]

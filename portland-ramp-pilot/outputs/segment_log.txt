@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/758 [00:00<?, ?it/s]Loading weights:  13%|#2        | 96/758 [00:00<00:00, 937.94it/s]Loading weights:  25%|##5       | 190/758 [00:00<00:01, 363.17it/s]Loading weights:  32%|###2      | 244/758 [00:00<00:01, 273.35it/s]Loading weights:  66%|######5   | 497/758 [00:00<00:00, 701.31it/s]Loading weights: 100%|##########| 758/758 [00:00<00:00, 843.51it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-large-mapillary-vistas-semantic
+Key                                                                                                                      | Status     | 
+-------------------------------------------------------------------------------------------------------------------------+------------+-
+model.pixel_level_module.encoder.swin.encoder.layers.{0, 1, 2, 3}.blocks.{0...17}.attention.self.relative_position_index | UNEXPECTED | 
+model.pixel_level_module.encoder.swin.layernorm.weight                                                                   | MISSING    | 
+model.pixel_level_module.encoder.swin.layernorm.bias                                                                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+73 already done, 271 to go
+100/271  0.19 img/s  ~15 min left
+200/271  0.18 img/s  ~7 min left
+271/271  0.17 img/s  ~0 min left

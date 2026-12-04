@@ -1,0 +1,7 @@
+data/crops/
+data/image_candidates.csv
+__pycache__/
+*.pyc
+portland-ramp-pilot.zip
+results.zip
+outputs/overlays/
