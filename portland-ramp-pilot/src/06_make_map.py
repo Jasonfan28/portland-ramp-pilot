@@ -1,10 +1,16 @@
-"""Step 6: write an interactive map of corners colored by reference label (outputs/corner_labels_map.html)."""
+#06 Make Map
+#writes an interactive map of the corners colored by their PBOT label
+#
+#output: outputs/corner_labels_map.html
 
+# %%
 import json
 
 import geopandas as gpd
 from common import CORNERS_GPKG, NEIGHBORHOOD, OUT, RAW_GPKG
 
+# %%
+#color and legend name for each label
 COLORS = {
     "ramp_with_warning": "#1a9850",
     "ramp_no_or_unknown_warning": "#91cf60",
@@ -20,7 +26,12 @@ NAMES = {
     "no_ramp_unknown": "No ramp, curb unknown",
 }
 
-lab = gpd.read_file(CORNERS_GPKG, layer="corners_labeled").to_crs(4326)
+# %%
+#labeled corners from step 3, in lat/lon for the web map
+lab = gpd.read_file(CORNERS_GPKG, layer="corners_labeled")
+lab = lab.to_crs(4326)
+
+#keeping only what shows up in the popups
 keep = [
     "corner_id",
     "street_a",
@@ -33,14 +44,28 @@ keep = [
     "geometry",
 ]
 pts = json.loads(lab[keep].fillna("").to_json())
-hood = json.loads(gpd.read_file(RAW_GPKG, layer="neighborhood").to_crs(4326).to_json())
-counts = lab["label"].value_counts().to_dict()
-legend = "".join(
-    f'<div><span style="background:{COLORS[k]}"></span>{NAMES[k]} <b>{counts.get(k, 0)}</b></div>'
-    for k in COLORS
-    if counts.get(k)
-)
 
+print(lab["label"].value_counts())
+
+# %%
+#neighborhood outline
+hood = gpd.read_file(RAW_GPKG, layer="neighborhood")
+hood = hood.to_crs(4326)
+hood = json.loads(hood.to_json())
+
+# %%
+#legend rows with a count for each label (skipping labels with no corners)
+counts = lab["label"].value_counts()
+
+legend = ""
+for k in COLORS:
+    n = counts.get(k, 0)
+    if n:
+        legend += f'<div><span style="background:{COLORS[k]}"></span>{NAMES[k]} <b>{n}</b></div>'
+
+# %%
+#the web page (Leaflet map)
+#double braces {{ }} are real braces in the html, single braces { } are filled in by python
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Montavilla Corner Ramps</title>
@@ -78,5 +103,10 @@ L.geoJSON(pts, {{pointToLayer: (f, ll) => L.circleMarker(ll, {{radius: 5, weight
   }}}}).addTo(map);
 map.fitBounds(h.getBounds());
 </script></body></html>"""
-(OUT / "corner_labels_map.html").write_text(html, encoding="utf-8")
-print("wrote", OUT / "corner_labels_map.html")
+
+# %%
+#saving
+map_path = OUT / "corner_labels_map.html"
+map_path.write_text(html, encoding="utf-8")
+
+print("wrote", map_path)

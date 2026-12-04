@@ -1,11 +1,12 @@
 """Shared settings and helpers for the Portland curb ramp pilot."""
-
+#%%
 import time
 from pathlib import Path
 
 import geopandas as gpd
 import requests
 
+#%%
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "outputs"
