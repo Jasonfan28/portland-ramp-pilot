@@ -5,3 +5,4 @@ __pycache__/
 portland-ramp-pilot.zip
 results.zip
 outputs/overlays/
+.env/
