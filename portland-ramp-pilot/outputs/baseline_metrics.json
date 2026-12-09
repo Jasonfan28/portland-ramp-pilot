@@ -1,63 +1,63 @@
 {
-  "images_segmented": 300,
-  "images_usable": 294,
-  "dropped_pre_ramp_work": 0,
-  "dropped_occluded": 6,
-  "corners_scored": 294,
+  "images_segmented": 5135,
+  "images_usable": 4414,
+  "dropped_pre_ramp_work": 600,
+  "dropped_occluded": 121,
+  "corners_scored": 1154,
   "corners_total": 1322,
   "task_A_ramp_vs_no_ramp_on_record": {
-    "n": 219,
-    "positives": 146,
-    "roc_auc": 0.778,
+    "n": 1060,
+    "positives": 442,
+    "roc_auc": 0.815,
     "roc_auc_95ci": [
-      0.717,
-      0.836
+      0.791,
+      0.84
     ],
-    "avg_precision": 0.879,
-    "base_rate": 0.667,
+    "avg_precision": 0.72,
+    "base_rate": 0.417,
     "threshold": 0.001,
-    "tp": 102,
-    "fp": 13,
-    "tn": 60,
-    "fn": 44,
-    "precision": 0.887,
-    "recall": 0.699
+    "tp": 392,
+    "fp": 258,
+    "tn": 360,
+    "fn": 50,
+    "precision": 0.603,
+    "recall": 0.887
   },
-  "task_A_best_f1_threshold": 0.00059,
+  "task_A_best_f1_threshold": 0.00169,
   "task_A_at_best_threshold": {
-    "n": 219,
-    "positives": 146,
-    "roc_auc": 0.778,
+    "n": 1060,
+    "positives": 442,
+    "roc_auc": 0.815,
     "roc_auc_95ci": [
-      0.717,
-      0.836
+      0.791,
+      0.84
     ],
-    "avg_precision": 0.879,
-    "base_rate": 0.667,
-    "threshold": 0.0005859999999999985,
-    "tp": 105,
-    "fp": 15,
-    "tn": 58,
-    "fn": 41,
-    "precision": 0.875,
-    "recall": 0.719
+    "avg_precision": 0.72,
+    "base_rate": 0.417,
+    "threshold": 0.00169,
+    "tp": 364,
+    "fp": 190,
+    "tn": 428,
+    "fn": 78,
+    "precision": 0.657,
+    "recall": 0.824
   },
   "task_B_curbed_vs_unimproved": {
-    "n": 294,
-    "positives": 219,
-    "roc_auc": 0.95,
+    "n": 1153,
+    "positives": 1060,
+    "roc_auc": 0.954,
     "roc_auc_95ci": [
-      0.923,
-      0.975
+      0.928,
+      0.974
     ],
-    "avg_precision": 0.981,
-    "base_rate": 0.745,
+    "avg_precision": 0.995,
+    "base_rate": 0.919,
     "threshold": 0.01,
-    "tp": 196,
-    "fp": 9,
-    "tn": 66,
-    "fn": 23,
-    "precision": 0.956,
-    "recall": 0.895
+    "tp": 1024,
+    "fp": 21,
+    "tn": 72,
+    "fn": 36,
+    "precision": 0.98,
+    "recall": 0.966
   }
 }
