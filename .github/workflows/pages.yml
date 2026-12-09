@@ -1,0 +1,40 @@
+#name shown in the Actions tab
+name: Deploy findings map
+
+#when to run: on a push to master that changes the map folder, or by hand
+on:
+  push:
+    branches: [master]
+    paths: ["portland-ramp-pilot/outputs/findings_map/**"]
+  workflow_dispatch:
+
+#what the workflow is allowed to do
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+#if two deploys start at once, keep only the newest
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    #GitHub's computer that runs the steps
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      #1. download a copy of the repo
+      - uses: actions/checkout@v4
+      #2. set up Pages
+      - uses: actions/configure-pages@v5
+      #3. package the map folder as the website
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: portland-ramp-pilot/outputs/findings_map
+      #4. publish it
+      - id: deployment
+        uses: actions/deploy-pages@v4
